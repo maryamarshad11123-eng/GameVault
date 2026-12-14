@@ -394,9 +394,9 @@ public class GameVaultGUI extends JFrame {
 
         } else {
 
-            for (int i = 0; i < history.size(); i++) {
-
-                final String move = history.get(i);
+            int position = 0;
+            for (String move : history) {
+                position++;
 
                 JPanel card = new JPanel(new BorderLayout(12, 5));
                 card.setBackground(CARD);
@@ -410,7 +410,7 @@ public class GameVaultGUI extends JFrame {
                 );
 
                 JLabel number = new JLabel(
-                    String.format("%02d", i + 1)
+                    String.format("%02d", position)
                 );
 
                 number.setFont(new Font("Arial", Font.BOLD, 18));

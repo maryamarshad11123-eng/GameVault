@@ -50,10 +50,10 @@ public class GameVault {
                     } else {
                         System.out.println("Move history:");
 
-                        for (int i = 0; i < history.size(); i++) {
-                            System.out.println(
-                                (i + 1) + ". " + history.get(i)
-                            );
+                        int number = 1;
+                        for (String item : history) {
+                            System.out.println(number + ". " + item);
+                            number++;
                         }
                     }
                     break;
@@ -64,6 +64,7 @@ public class GameVault {
                     } else {
                         String last = undo.pop();
                         redo.push(last);
+                        history.removeLast();
 
                         System.out.println("Undone: " + last);
                     }
@@ -75,6 +76,7 @@ public class GameVault {
                     } else {
                         String restored = redo.pop();
                         undo.push(restored);
+                        history.addLast(restored);
 
                         System.out.println("Redone: " + restored);
                     }
